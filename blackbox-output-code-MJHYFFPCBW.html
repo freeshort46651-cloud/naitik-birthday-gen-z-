@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Naitik Jha! 🎉</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e, #fecfef, #a8edea, #fed6e3);
+            background-size: 400% 400%;
+            animation: gradientShift 10s ease infinite;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            backdrop-filter: blur(10px);
+        }
+        h1 {
+            color: #ff6b9d;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 10px;
+        }
+        .cake {
+            font-size: 4em;
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        p {
+            font-size: 1.1em;
+            line-height: 1.6;
+            margin: 10px 0;
+        }
+        .wishes {
+            margin: 20px 0;
+            padding: 15px;
+            background: linear-gradient(45deg, #ffeaa7, #fab1a0);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        form {
+            margin-top: 30px;
+            text-align: left;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #ff6b9d;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            transition: border-color 0.3s;
+        }
+        input:focus, textarea:focus {
+            border-color: #ff6b9d;
+            outline: none;
+        }
+        button {
+            background: linear-gradient(45deg, #ff6b9d, #c44569);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+        button:hover {
+            transform: scale(1.05);
+        }
+        .submitted-wishes {
+            margin-top: 40px;
+        }
+        .wish {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            animation: fadeIn 0.5s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .emoji {
+            font-size: 1.5em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎉 Happy Birthday, Naitik Jha! 🎉</h1>
+        <div class="cake">🎂</div>
+        <p>Yo Naitik, hope your day is lit AF! 🎈 Wishing you vibes, success, and all the good stuff this year. Let's make it unforgettable! 🔥</p>
+        <div class="wishes">
+            <p><span class="emoji">👋</span> From: Shubham Chaudhary</p>
+            <p>Drop your custom vibes here! 💖</p>
+        </div>
+
+        <!-- Birthday Wish Form -->
+        <form id="wishForm">
+            <h2>Drop a Wish! 💬</h2>
+            <label for="name">Your Name:</label>
+            <input type="text" id="name" name="name" placeholder="e.g., Bestie Forever" required>
+
+            <label for="message">Your Lit Wish:</label>
+            <textarea id="message" name="message" rows="4" placeholder="Make it fun and Gen Z! 🎉" required></textarea>
+
+            <button type="submit">Send the Vibes! 🚀</button>
+        </form>
+
+        <!-- Display Submitted Wishes -->
+        <div class="submitted-wishes">
+            <h2>Wish Feed 📱</h2>
+            <div id="wishesList">
+                <!-- Wishes will pop up here like social media posts -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple JavaScript to handle form submission (client-side only, for demo purposes)
+        document.getElementById('wishForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value;
+            const message = document.getElementById('message').value;
+            const wishesList = document.getElementById('wishesList');
+
+            // Create a new wish element with Gen Z flair
+            const wishDiv = document.createElement('div');
+            wishDiv.className = 'wish';
+            wishDiv.innerHTML = `<strong>${name}:</strong> ${message} <span class="emoji">❤️</span>`;
+
+            // Append to the list
+            wishesList.appendChild(wishDiv);
+
+            // Clear the form
+            document.getElementById('wishForm').reset();
+
+            // Note: In a real website, you'd send this data to a server (e.g., via AJAX to a backend like Node.js or PHP) to store and display wishes persistently.
+        });
+    </script>
+</body>
+</html>
